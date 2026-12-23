@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Marcellus&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: linear-gradient(135deg, #dfe4ef, #b9c3da) fixed; color: #0f1f4b; font-family: "Jost", "Segoe UI", Tahoma, sans-serif; }
+.box { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 860px; min-height: 560px; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(15,31,75,.18); }
+.side { display: grid; place-items: center; padding: 40px; background: radial-gradient(circle at 30% 20%, #29468f, #0f1f4b 70%); }
+.side svg { width: 100%; max-width: 300px; }
+.form { padding: 48px 44px; text-align: center; align-self: center; }
+.logo { width: 76px; margin-bottom: 18px; }
+h1 { font: 400 34px "Marcellus", Georgia, serif; }
+p { margin: 6px 0 30px; color: #66719a; font-weight: 300; }
+.field { position: relative; margin-bottom: 16px; }
+.field svg { position: absolute; left: 16px; top: 15px; width: 20px; fill: none; stroke: #66719a; stroke-width: 1.8; stroke-linecap: round; z-index: 1; transition: transform .3s; }
+input, button { width: 100%; height: 50px; border-radius: 14px; font: inherit; transition: transform .3s, box-shadow .3s, background-color .3s; }
+input { padding: 0 16px 0 48px; border: 1.5px solid #e1e5f0; background: #f7f8fc; color: #0f1f4b; }
+input:hover, input:focus { transform: translateY(-3px) scale(1.02); background: #fff; border-color: #0f1f4b; box-shadow: 0 10px 20px rgba(15,31,75,.12); outline: none; }
+.field:hover svg, .field:focus-within svg { transform: translateY(-3px); stroke: #0f1f4b; }
+button { margin-top: 6px; border: none; cursor: pointer; color: #fff; font-weight: 500; background: linear-gradient(90deg, #0f1f4b 55%, #fff); box-shadow: 0 4px 12px rgba(15,31,75,.25); }
+button:hover, button:focus-visible { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 24px rgba(15,31,75,.3); }
+button:active { transform: scale(.98); }
+.divider { display: flex; align-items: center; gap: 10px; margin-top: 30px; font-size: 12px; letter-spacing: 1px; color: #66719a; white-space: nowrap; }
+.divider::before, .divider::after { content: ""; flex: 1; border-top: 1px solid #e1e5f0; }
+.phone { animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-12px); } }
+@media (max-width: 720px) { .box { grid-template-columns: 1fr; min-height: 0; max-width: 420px; } .side { padding: 24px; } .side svg { max-width: 150px; } .form { padding: 32px 24px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.social { display: flex; justify-content: center; gap: 16px; margin-top: 20px; }
+.social a { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 14px; color: #fff; font-size: 24px; text-decoration: none; transition: transform .3s, box-shadow .3s; }
+.social a:hover, .social a:focus-visible { transform: translateY(-4px) scale(1.08); box-shadow: 0 10px 20px rgba(15,31,75,.25); }
+.wa { background: #25d366; }
+.fb { background: #1877f2; }
+.ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+.social { gap: 14px; }
+.social a { width: 38px; height: 38px; border-radius: 50%; font-size: 18px; box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 3px 8px rgba(15,31,75,.18); }
+.social a:hover, .social a:focus-visible { transform: translateY(-3px); box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 7px 14px rgba(15,31,75,.22); }
+.wa { background: linear-gradient(180deg, #5bd066, #27b43e); }
+.fb { background: linear-gradient(180deg, #18acfe, #0163e0); }
+.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.social .wa, .social .fb, .social .ig { background: #f7f8fc; color: #0f1f4b; border: 1.5px solid #e1e5f0; box-shadow: none; }
+.social .wa:hover, .social .fb:hover, .social .ig:hover, .social a:focus-visible { background: #0f1f4b; color: #fff; border-color: #0f1f4b; box-shadow: 0 7px 14px rgba(15,31,75,.22); }
+</style>
+</head>
+<body>
+<main class="box">
+  <section class="side">
+    <svg viewBox="0 0 300 380" aria-hidden="true" fill="none" stroke="#fff">
+      <circle cx="150" cy="190" r="140" stroke-opacity=".12"/>
+      <circle cx="150" cy="190" r="105" stroke-opacity=".2"/>
+      <g class="phone">
+        <rect x="80" y="60" width="140" height="270" rx="28" fill="#fff" stroke="none"/>
+        <rect x="87" y="67" width="126" height="256" rx="22" fill="#132a66" stroke="none"/>
+        <rect x="125" y="76" width="50" height="14" rx="7" fill="#0a1535" stroke="none"/>
+        <circle cx="150" cy="180" r="42" fill="#fff" fill-opacity=".08" stroke-opacity=".5"/>
+        <path d="M134 180l11 11 22-24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#fff" stroke="none"><rect x="112" y="252" width="76" height="7" rx="3.5" opacity=".8"/><rect x="126" y="269" width="48" height="7" rx="3.5" opacity=".4"/></g>
+      </g>
+    </svg>
+  </section>
+  <section class="form">
+    <svg class="logo" viewBox="0 0 80 80" role="img" aria-label="Logo">
+      <circle cx="40" cy="40" r="40" fill="#0f1f4b"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="18" y="18" width="24" height="44" rx="7" stroke-width="3.5"/>
+        <path d="M26 24h8M27 55h6" stroke-width="2.5"/>
+        <path d="M49 31c0-10 16-10 16 0 0 7-8 7-8 15" stroke-width="4.5"/>
+      </g>
+      <circle cx="57" cy="56" r="3" fill="#fff"/>
+    </svg>
+    <h1>Welcome back</h1>
+    <p>Sign in to continue</p>
+    <form onsubmit="event.preventDefault()">
+      <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input type="text" name="username" placeholder="Username" aria-label="Username" autocomplete="username" required></div>
+      <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required></div>
+      <button type="submit">Login</button>
+    </form>
+    <div class="divider">OR CONTINUE WITH</div>
+    <div class="social">
+      <a class="wa" href="https://wa.me/201016402481" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a class="fb" href="https://www.facebook.com/share/1EYdnG9NGK/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a class="ig" href="https://www.instagram.com/omar.x1_1x/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
